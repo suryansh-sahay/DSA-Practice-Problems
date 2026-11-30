@@ -1,17 +1,19 @@
 class Cashier {
-    int n, discount, customers = 0;
-    unordered_map<int, int> price;
+    int pv[201];
+    int n, cid = 0;
+    double factor;
 
 public:
-    Cashier(int n, int discount, vector<int>& products, vector<int>& prices) : n(n), discount(discount) {
-        for (auto [id, cost] : views::zip(products, prices)) price[id] = cost;
+    Cashier(int n, int discount, const vector<int>& products, const vector<int>& prices)
+        : n(n), factor((100 - discount) * 0.01) {
+        for (int i = 0, m = products.size(); i < m; ++i)
+            pv[products[i]] = prices[i];
     }
 
-    double getBill(vector<int> product, vector<int> amount) {
-        customers++;
-        long long bill = 0;
-        for (auto [id, count] : views::zip(product, amount)) bill += price[id] * count;
-        if (customers % n == 0) return bill * (100 - discount) / 100.0;
-        return bill;
+    double getBill(const vector<int>& product, const vector<int>& amount) {
+        int total = 0;
+        for (int i = 0, k = product.size(); i < k; ++i)
+            total += pv[product[i]] * amount[i];
+        return (++cid == n) ? (cid = 0, total * factor) : total;
     }
 };
