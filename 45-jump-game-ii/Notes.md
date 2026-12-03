@@ -1,1 +1,1 @@
-<h2>jump-game-ii Notes</h2><hr>[ Time taken: 45m 58s ]
+<h2>jump-game-ii Notes</h2><hr>[ Time taken: 15m 9s ]
