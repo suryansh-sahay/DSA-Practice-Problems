@@ -1,30 +1,30 @@
 class Solution {
 public:
-    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
-        unordered_map<int, vector<int>> graph;
-        for (const auto& edge : edges) {
-            int u = edge[0];
-            int v = edge[1];
-            graph[u].push_back(v);
-            graph[v].push_back(u);
-        }
-        
-        unordered_set<int> visited;
-        return dfs(source, destination, graph, visited);
+    int find(int x,vector<int>&parent){
+        if(x==parent[x])return x;
+        return parent[x]=find(parent[x],parent);
     }
-    
-    bool dfs(int node, int destination, unordered_map<int, vector<int>>& graph, unordered_set<int>& visited) {
-        if (node == destination) {
-            return true;
+    void unite(int a,int b,vector<int>&parent,vector<int>&rank){
+        int a_par=find(a,parent);
+        int b_par=find(b,parent);
+        if(a_par==b_par)return ;
+        if(rank[a_par]>rank[b_par])parent[b_par]=a_par;
+        else if(rank[a_par]<rank[b_par])parent[a_par]=b_par;
+        else{
+            parent[a_par]=b_par;
+            rank[b_par]++;
         }
-        visited.insert(node);
-        for (int neighbor : graph[node]) {
-            if (visited.find(neighbor) == visited.end()) {
-                if (dfs(neighbor, destination, graph, visited)) {
-                    return true;
-                }
-            }
+
+    }
+    bool validPath(int n, vector<vector<int>>& edges, int source, int destination) {
+        vector<int>parent(n);
+        vector<int>rank(n,0);
+        for(int i=0;i<n;i++) parent[i]=i;
+        for(auto it:edges){
+            int u=it[0];
+            int v=it[1];
+            unite(u,v,parent,rank);
         }
-        return false;
+        return find(source,parent)==find(destination,parent);
     }
 };
